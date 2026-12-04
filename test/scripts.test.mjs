@@ -14,6 +14,8 @@ test('manifest has the required Crew fields and every resource path exists', () 
   assert.ok(app.displayName && app.description);
   for (const a of app.agents) JSON.parse(readFileSync(new URL(`../${a}`, import.meta.url), 'utf8'));
   for (const s of app.skills) assert.match(readFileSync(new URL(`../${s}/SKILL.md`, import.meta.url), 'utf8'), /^---\nname: /);
+  // Crew 0.13 refuses to install an app that declares crons without this permission.
+  if (app.crons?.length) assert.equal(app.permissions?.cron, true, 'crons need "permissions": { "cron": true }');
   for (const c of app.crons) {
     assert.ok(c.every || c.cron_expr, `${c.name} needs every or cron_expr`);
     assert.ok(app.agents.some((a) => a.endsWith(`${c.agent}.json`)), `${c.name} targets a known agent`);

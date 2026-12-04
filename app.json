@@ -16,5 +16,6 @@
       "agent": "tandem-qa"
     }
   ],
+  "permissions": { "cron": true, "events": ["notification"] },
   "platform": { "os": ["macos", "linux", "windows"] }
 }
