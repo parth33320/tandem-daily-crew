@@ -50,6 +50,8 @@ curl -X POST http://localhost:5476/api/apps/tandem-daily-ops/enable   # third-pa
 
 If `TANDEM_DAILY_DIR` isn't set, the scripts look for a `tandem-daily` folder next to this app, then `~/Desktop/repo/tandem-daily`.
 
+Tested with Kiro Crew 0.13.0 (desktop app, Windows) using `kirocrew app install <git-url> --ref main`. Crew requires `"permissions": { "cron": true }` for apps that declare cron jobs. As a third-party app it installs disabled; approve it on the dashboard's **Apps** page to enable it.
+
 Then ask Crew, for example:
 - "Is the Tandem Daily build OK? Quick check."
 - "What are the radicals in 手紙?"
