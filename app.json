@@ -1,0 +1,20 @@
+{
+  "name": "tandem-daily-ops",
+  "version": "0.1.0",
+  "displayName": "Tandem Daily Ops",
+  "description": "Kiro Crew app for the Tandem Daily Reddit game: a QA agent that runs the project's full verification suite and explains failures, a radical-explainer skill for any Chinese/Japanese word, a word-of-the-day Reddit post drafter, and a nightly verify job that notifies you when the build breaks.",
+  "author": "parth33320",
+  "license": "MIT",
+  "tags": ["devvit", "reddit", "qa", "testing", "chinese", "japanese", "kiroween"],
+  "agents": ["agents/tandem-qa.json"],
+  "skills": ["skills/tandem-verify", "skills/radical-explain", "skills/false-friend-post"],
+  "crons": [
+    {
+      "name": "nightly-verify",
+      "cron_expr": "0 2 * * *",
+      "message": "Run the tandem-verify skill on the Tandem Daily repo. If anything fails, send a notification titled 'Tandem Daily build broken' with the failing step, the failing test names and your best guess at the cause. If everything passes, reply with a one-line summary only.",
+      "agent": "tandem-qa"
+    }
+  ],
+  "platform": { "os": ["macos", "linux", "windows"] }
+}
