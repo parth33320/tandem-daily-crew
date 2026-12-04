@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 import { importFromRepo, puzzleNumber } from './lib.mjs';
 import { explain } from './explain.mjs';
 
-const POST_URL = 'https://www.reddit.com/r/TandemDailyGame/comments/1ycu4qe/tandemdaily/';
+const POST_URL = 'https://www.reddit.com/r/TandemDailyGame/comments/1ycwe19/tandemdaily/';
 
 function splitMeaning(m) {
   const hit = /JP:\s*(.+?)\s*;\s*ZH:\s*(.+)$/i.exec(m.trim());
